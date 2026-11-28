@@ -717,8 +717,16 @@
         }
 
         /* ---------- token address ---------- */
+        var NUMIA_CA = '0x47dcee08fb2a557b34c17a7f157a52ec5b56a53b';
         document.getElementById('token-btn').addEventListener('click', function () {
-          showNotice('Numia has not launched a token. There is no contract address yet — anything using the Numia name today is not ours.');
+          function done() { showNotice('Contract address copied: ' + NUMIA_CA); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(NUMIA_CA).then(done, function () {
+              showNotice('Contract address: ' + NUMIA_CA);
+            });
+          } else {
+            showNotice('Contract address: ' + NUMIA_CA);
+          }
         });
 
         /* ---------- live Elysium block height ---------- */
